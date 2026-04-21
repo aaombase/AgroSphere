@@ -1,0 +1,31 @@
+{
+  "name": "agrosphere-orchestrator",
+  "version": "1.0.0",
+  "description": "Hackathon orchestrator for AgroSphere full-stack architecture",
+  "main": "orchestrator.js",
+  "scripts": {
+    "dev": "node orchestrator-advanced.js",
+    "start": "node start-services.js",
+    "start:advanced": "node orchestrator-advanced.js",
+    "start:simple": "node orchestrator.js",
+    "start:backend": "cd backend && node server.js",
+    "start:gateway": "cd . && venv_gateway\\Scripts\\activate && python unified_api_gateway.py",
+    "start:yield": "cd yield-engine && venv_yield_explainer\\Scripts\\activate && python yield_explainer_service.py",
+    "start:climate": "cd climate-resilience-service && venv_climate\\Scripts\\activate && python -m uvicorn app.main:app --host 0.0.0.0 --port 8001",
+    "health": "node health-check.js",
+    "setup:venv": "node setup-venvs.js"
+  },
+  "keywords": [
+    "agriculture",
+    "hackathon",
+    "orchestrator",
+    "microservices"
+  ],
+  "author": "AgroSphere Team",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {},
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

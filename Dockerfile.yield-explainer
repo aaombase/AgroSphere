@@ -1,0 +1,35 @@
+# Yield Explainer Service Dockerfile
+FROM python:3.12-slim
+
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    gcc \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Python dependencies directly
+RUN pip install --no-cache-dir \
+    fastapi==0.115.6 \
+    uvicorn==0.34.0 \
+    python-dotenv==1.0.1 \
+    pydantic==2.10.5 \
+    groq==0.13.0 \
+    pandas \
+    joblib \
+    scikit-learn \
+    requests
+
+# Copy application code
+COPY yield-engine/ .
+COPY .env .
+
+# Expose port
+EXPOSE 8003
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
+    CMD python -c "import requests; requests.get('http://localhost:8003/health')"
+
+# Run the application
+CMD ["python", "yield_explainer_service.py"]

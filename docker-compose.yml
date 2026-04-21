@@ -1,0 +1,199 @@
+version: "3.8"
+
+services:
+  # ============================================================================
+  # UNIFIED API GATEWAY - Main Entry Point
+  # ============================================================================
+  gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile.gateway
+    container_name: agri-gateway
+    ports:
+      - "9000:9000"
+    environment:
+      - TERRA_VITALS_URL=http://terra-vitals:8000
+      - CLIMATE_RESILIENCE_URL=http://climate-resilience:8001
+      - YIELD_EXPLAINER_URL=http://yield-explainer:8003
+      - PLANT_DISEASE_URL=http://plant-disease:8004
+      - DEMAND_SUPPLY_URL=http://demand-supply:8005
+      - HARDWARE_ENDPOINT=${HARDWARE_ENDPOINT:-https://mamie-prognosticable-chadwick.ngrok-free.dev/api/sensor-data}
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - OPENWHEATHER_API_KEY=${OPENWHEATHER_API_KEY}
+      - QDRANT_URL=${QDRANT_URL}
+      - QDRANT_API_KEY=${QDRANT_API_KEY}
+    depends_on:
+      - terra-vitals
+      - climate-resilience
+      - yield-explainer
+      - plant-disease
+      - demand-supply
+    networks:
+      - agri-network
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import requests; requests.get('http://localhost:9000/health')",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # ============================================================================
+  # TERRAVITALS ENGINE - Farm Health Analysis
+  # ============================================================================
+  terra-vitals:
+    build:
+      context: .
+      dockerfile: Dockerfile.terra-vitals
+    container_name: agri-terra-vitals
+    ports:
+      - "8000:8000"
+    environment:
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - OPENWHEATHER_API_KEY=${OPENWHEATHER_API_KEY}
+    networks:
+      - agri-network
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import requests; requests.get('http://localhost:8000/health')",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # ============================================================================
+  # CLIMATE RESILIENCE - Climate Scoring
+  # ============================================================================
+  climate-resilience:
+    build:
+      context: .
+      dockerfile: Dockerfile.climate-resilience
+    container_name: agri-climate-resilience
+    ports:
+      - "8001:8001"
+    environment:
+      - OPENWHEATHER_API_KEY=${OPENWHEATHER_API_KEY}
+    networks:
+      - agri-network
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import requests; requests.get('http://localhost:8001/health')",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # ============================================================================
+  # YIELD EXPLAINER - Farmer-Friendly Yield Predictions
+  # ============================================================================
+  yield-explainer:
+    build:
+      context: .
+      dockerfile: Dockerfile.yield-explainer
+    container_name: agri-yield-explainer
+    ports:
+      - "8003:8003"
+    environment:
+      - GROQ_API_KEY=${GROQ_API_KEY}
+    networks:
+      - agri-network
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import requests; requests.get('http://localhost:8003/health')",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # ============================================================================
+  # PLANT DISEASE DETECTION - Image-based Disease Identification
+  # ============================================================================
+  plant-disease:
+    build:
+      context: .
+      dockerfile: Dockerfile.plant-disease
+    container_name: agri-plant-disease
+    ports:
+      - "8004:8004"
+    networks:
+      - agri-network
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import requests; requests.get('http://localhost:8004/health')",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # ============================================================================
+  # DEMAND-SUPPLY PREDICTOR - Market Dynamics
+  # ============================================================================
+  demand-supply:
+    build:
+      context: .
+      dockerfile: Dockerfile.demand-supply
+    container_name: agri-demand-supply
+    ports:
+      - "8005:8005"
+    networks:
+      - agri-network
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import requests; requests.get('http://localhost:8005/health')",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+# ============================================================================
+# NETWORKS
+# ============================================================================
+networks:
+  agri-network:
+    driver: bridge
+    name: agricultural-intelligence-network
+
+# ============================================================================
+# VOLUMES (Optional - for persistent data)
+# ============================================================================
+volumes:
+  ai-models:
+    name: agri-ai-models
+  vector-store:
+    name: agri-vector-store

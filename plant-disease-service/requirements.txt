@@ -1,0 +1,14 @@
+# Core dependencies
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+python-multipart==0.0.6
+pydantic==2.5.3
+
+# ArcGIS for model loading and inference
+arcgis==2.2.0
+
+# Image processing (required by arcgis)
+Pillow==10.2.0
+
+# Additional utilities
+python-dotenv==1.0.0

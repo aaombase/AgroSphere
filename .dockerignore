@@ -1,0 +1,89 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Virtual Environments
+venv/
+venv_*/
+env/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Documentation
+*.md
+docs/
+*.txt
+!requirements*.txt
+
+# Test files
+test_*.py
+*_test.py
+tests/
+
+# Data files (large)
+*.csv
+*.xlsx
+*.pkl
+*.h5
+*.hdf5
+data/
+models/*.pkl
+models/*.h5
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# Node modules (if any)
+node_modules/
+package-lock.json
+
+# Environment (will be copied explicitly)
+# .env
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+
+# Jupyter notebooks
+*.ipynb
+.ipynb_checkpoints/
+
+# Mobile
+Mobile/
+Iot hardware/
+
+# Backend (separate service)
+backend/
+
+# Sentinel testing
+sentinel api testing/

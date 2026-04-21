@@ -1,0 +1,28 @@
+<svg width="150" height="150" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="potatoBody" cx="40%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#f4d092"/>
+      <stop offset="50%" stop-color="#c49045"/>
+      <stop offset="90%" stop-color="#7a5223"/>
+      <stop offset="100%" stop-color="#4a3012"/>
+    </radialGradient>
+    <radialGradient id="divot" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#4a3012"/>
+      <stop offset="100%" stop-color="transparent"/>
+    </radialGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#shadow)">
+    <path d="M50 30 C 20 50, 15 90, 50 120 C 85 140, 125 100, 130 65 C 135 30, 85 10, 50 30" fill="url(#potatoBody)"/>
+    
+    <path d="M50 35 C 40 45, 30 65, 40 85" stroke="white" stroke-width="4" fill="none" opacity="0.2" stroke-linecap="round"/>
+
+    <circle cx="60" cy="55" r="6" fill="url(#divot)" opacity="0.8"/>
+    <circle cx="100" cy="75" r="7" fill="url(#divot)" opacity="0.8"/>
+    <circle cx="75" cy="100" r="5" fill="url(#divot)" opacity="0.8"/>
+    <circle cx="45" cy="85" r="6" fill="url(#divot)" opacity="0.8"/>
+  </g>
+</svg>

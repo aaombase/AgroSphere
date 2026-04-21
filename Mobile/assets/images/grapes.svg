@@ -1,0 +1,29 @@
+<svg width="150" height="150" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="grape" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#e0b3ff"/>
+      <stop offset="40%" stop-color="#8a2be2"/>
+      <stop offset="85%" stop-color="#4b0082"/>
+      <stop offset="100%" stop-color="#2a004d"/>
+    </radialGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#shadow)">
+    <circle cx="55" cy="55" r="20" fill="url(#grape)"/>
+    <circle cx="95" cy="55" r="20" fill="url(#grape)"/>
+    
+    <circle cx="45" cy="80" r="20" fill="url(#grape)"/>
+    <circle cx="75" cy="75" r="20" fill="url(#grape)"/>
+    <circle cx="105" cy="80" r="20" fill="url(#grape)"/>
+    
+    <circle cx="60" cy="105" r="20" fill="url(#grape)"/>
+    <circle cx="90" cy="105" r="20" fill="url(#grape)"/>
+    <circle cx="75" cy="125" r="20" fill="url(#grape)"/>
+  </g>
+  
+  <path d="M75 45 Q 75 20 95 15" stroke="#6b4423" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M85 30 Q 60 15 45 35 Q 65 40 85 30" fill="#228B22" filter="url(#shadow)"/>
+</svg>

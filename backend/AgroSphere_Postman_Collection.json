@@ -1,0 +1,882 @@
+{
+  "info": {
+    "name": "AgroSphere Backend API",
+    "description": "Complete API collection for AgroSphere Backend - All endpoints for hackathon demo",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "2.0.0"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5000",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "farmer_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "farm_id",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Authentication",
+      "item": [
+        {
+          "name": "Register User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.environment.set('token', jsonData.data.token);",
+                  "    pm.environment.set('farmer_id', jsonData.data.user._id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\",\n  \"phone\": \"+1234567890\",\n  \"location\": {\n    \"state\": \"Maharashtra\",\n    \"district\": \"Pune\",\n    \"village\": \"Kharadi\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "register"]
+            },
+            "description": "Register a new farmer account"
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.environment.set('token', jsonData.data.token);",
+                  "    pm.environment.set('farmer_id', jsonData.data.user._id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "login"]
+            },
+            "description": "Login with email and password"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/me",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "me"]
+            },
+            "description": "Get current logged-in user profile"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Updated\",\n  \"phone\": \"+9876543210\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/me",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "me"]
+            },
+            "description": "Update user profile"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2. Farm Management",
+      "item": [
+        {
+          "name": "Create Farm",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.environment.set('farm_id', jsonData.data._id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Green Valley Farm\",\n  \"location\": {\n    \"state\": \"Maharashtra\",\n    \"district\": \"Pune\",\n    \"village\": \"Kharadi\",\n    \"coordinates\": {\n      \"latitude\": 18.5204,\n      \"longitude\": 73.8567\n    }\n  },\n  \"area\": 5.5,\n  \"soilType\": \"Loamy\",\n  \"crops\": [\"Wheat\", \"Rice\", \"Cotton\"]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/farm/create",
+              "host": ["{{base_url}}"],
+              "path": ["api", "farm", "create"]
+            },
+            "description": "Create a new farm"
+          },
+          "response": []
+        },
+        {
+          "name": "Get My Farm",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/farm/my",
+              "host": ["{{base_url}}"],
+              "path": ["api", "farm", "my"]
+            },
+            "description": "Get current user's farm details"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Farm",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Farm Name\",\n  \"area\": 6.0,\n  \"crops\": [\"Wheat\", \"Rice\", \"Sugarcane\"]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/farm/update",
+              "host": ["{{base_url}}"],
+              "path": ["api", "farm", "update"]
+            },
+            "description": "Update farm details"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3. Hardware & Sensors",
+      "item": [
+        {
+          "name": "Store Sensor Data",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"temperature\": 28.5,\n  \"humidity\": 65.2,\n  \"soilMoisture\": 45.8,\n  \"ph\": 6.5,\n  \"nitrogen\": 120,\n  \"phosphorus\": 45,\n  \"potassium\": 180,\n  \"timestamp\": \"2024-02-28T10:30:00Z\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/hardware/sensor-data",
+              "host": ["{{base_url}}"],
+              "path": ["api", "hardware", "sensor-data"]
+            },
+            "description": "Store sensor readings from IoT devices (Public)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Latest Reading",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/hardware/latest",
+              "host": ["{{base_url}}"],
+              "path": ["api", "hardware", "latest"]
+            },
+            "description": "Get the most recent sensor reading (Public)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Sensor History",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/hardware/history?limit=50&page=1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "hardware", "history"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "50"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Get historical sensor readings with pagination (Public)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "4. Intelligence & Market",
+      "item": [
+        {
+          "name": "Get Commodities List",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/intelligence/commodities",
+              "host": ["{{base_url}}"],
+              "path": ["api", "intelligence", "commodities"]
+            },
+            "description": "Get list of supported commodities (Public)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Markets List",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/intelligence/markets",
+              "host": ["{{base_url}}"],
+              "path": ["api", "intelligence", "markets"]
+            },
+            "description": "Get list of supported markets (Public)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Price Forecast",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"commodity\": \"Wheat\",\n  \"market\": \"Pune\",\n  \"days\": 30\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/intelligence/forecast",
+              "host": ["{{base_url}}"],
+              "path": ["api", "intelligence", "forecast"]
+            },
+            "description": "Get price forecast for a commodity (Public)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Selling Decision",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"commodity\": \"Wheat\",\n  \"market\": \"Pune\",\n  \"currentPrice\": 2500,\n  \"quantity\": 1000\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/intelligence/selling-decision",
+              "host": ["{{base_url}}"],
+              "path": ["api", "intelligence", "selling-decision"]
+            },
+            "description": "Get AI-powered selling recommendation (Public)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Nearby Mandis",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"latitude\": 18.5204,\n  \"longitude\": 73.8567,\n  \"commodity\": \"Wheat\",\n  \"radius\": 50\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/intelligence/nearby-mandis",
+              "host": ["{{base_url}}"],
+              "path": ["api", "intelligence", "nearby-mandis"]
+            },
+            "description": "Find nearby mandis with prices (Public)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "5. IoT Integration",
+      "item": [
+        {
+          "name": "Get Hardware Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/iot-integration/hardware/status",
+              "host": ["{{base_url}}"],
+              "path": ["api", "iot-integration", "hardware", "status"]
+            },
+            "description": "Check IoT hardware connectivity status (Public)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Latest Sensor Data",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/iot-integration/sensor-data/latest",
+              "host": ["{{base_url}}"],
+              "path": ["api", "iot-integration", "sensor-data", "latest"]
+            },
+            "description": "Get latest sensor data from IoT hardware (Public)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Yield Prediction",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"crop\": \"wheat\",\n  \"region\": \"Maharashtra\",\n  \"language\": \"en\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/iot-integration/analysis/yield-prediction",
+              "host": ["{{base_url}}"],
+              "path": ["api", "iot-integration", "analysis", "yield-prediction"]
+            },
+            "description": "Get AI-powered yield prediction (Public)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Climate Resilience Score",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"crop\": \"wheat\",\n  \"region\": \"Maharashtra\",\n  \"season\": \"rabi\",\n  \"areaHectares\": 2.5,\n  \"irrigationAvailable\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/iot-integration/analysis/climate-resilience",
+              "host": ["{{base_url}}"],
+              "path": [
+                "api",
+                "iot-integration",
+                "analysis",
+                "climate-resilience"
+              ]
+            },
+            "description": "Calculate climate resilience score (Public)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Comprehensive Analysis",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"crop\": \"wheat\",\n  \"region\": \"Maharashtra\",\n  \"season\": \"rabi\",\n  \"area\": 2.5,\n  \"language\": \"en\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/iot-integration/analysis/comprehensive",
+              "host": ["{{base_url}}"],
+              "path": ["api", "iot-integration", "analysis", "comprehensive"]
+            },
+            "description": "Get complete farm analysis (Public)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Price Forecast (IoT)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"commodity\": \"Wheat\",\n  \"market\": \"Pune\",\n  \"days\": 30\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/iot-integration/intelligence/price-forecast",
+              "host": ["{{base_url}}"],
+              "path": [
+                "api",
+                "iot-integration",
+                "intelligence",
+                "price-forecast"
+              ]
+            },
+            "description": "Get price forecast with sensor context (Public)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Selling Decision (IoT)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"commodity\": \"Wheat\",\n  \"market\": \"Pune\",\n  \"current_price\": 2500,\n  \"quantity_kg\": 1000\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/iot-integration/intelligence/selling-decision",
+              "host": ["{{base_url}}"],
+              "path": [
+                "api",
+                "iot-integration",
+                "intelligence",
+                "selling-decision"
+              ]
+            },
+            "description": "Get selling decision with sensor context (Public)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Nearby Mandis (IoT)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"commodity\": \"Wheat\",\n  \"radiusKm\": 50\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/iot-integration/intelligence/nearby-mandis",
+              "host": ["{{base_url}}"],
+              "path": [
+                "api",
+                "iot-integration",
+                "intelligence",
+                "nearby-mandis"
+              ]
+            },
+            "description": "Find nearby mandis using hardware location (Public)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "6. Alerts",
+      "item": [
+        {
+          "name": "Get Alerts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/alerts?page=1&limit=20",
+              "host": ["{{base_url}}"],
+              "path": ["api", "alerts"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "Get user alerts with pagination"
+          },
+          "response": []
+        },
+        {
+          "name": "Mark Alert as Read",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/alerts/read/:id",
+              "host": ["{{base_url}}"],
+              "path": ["api", "alerts", "read", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "alert_id_here"
+                }
+              ]
+            },
+            "description": "Mark a specific alert as read"
+          },
+          "response": []
+        },
+        {
+          "name": "Mark All Alerts as Read",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/alerts/read/all",
+              "host": ["{{base_url}}"],
+              "path": ["api", "alerts", "read", "all"]
+            },
+            "description": "Mark all alerts as read"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Alert",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"weather\",\n  \"severity\": \"high\",\n  \"title\": \"Heavy Rain Alert\",\n  \"message\": \"Heavy rainfall expected in next 24 hours\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/alerts/create",
+              "host": ["{{base_url}}"],
+              "path": ["api", "alerts", "create"]
+            },
+            "description": "Create a new alert"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "7. AI Assistant",
+      "item": [
+        {
+          "name": "Query Assistant",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"What is the best time to plant wheat in Maharashtra?\",\n  \"language\": \"en\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/assistant/query",
+              "host": ["{{base_url}}"],
+              "path": ["api", "assistant", "query"]
+            },
+            "description": "Ask questions to AI farming assistant"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "8. Digital Twin",
+      "item": [
+        {
+          "name": "Run Simulation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"crop\": \"wheat\",\n  \"area\": 2.5,\n  \"soilType\": \"Loamy\",\n  \"scenario\": {\n    \"irrigation\": \"drip\",\n    \"fertilizer\": \"organic\",\n    \"pestControl\": \"integrated\"\n  },\n  \"duration\": 120\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/digital-twin/simulate",
+              "host": ["{{base_url}}"],
+              "path": ["api", "digital-twin", "simulate"]
+            },
+            "description": "Run farm simulation with different scenarios"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Simulation History",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/digital-twin/history?page=1&limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "digital-twin", "history"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Get simulation history with pagination"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Simulation by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/digital-twin/simulation/:id",
+              "host": ["{{base_url}}"],
+              "path": ["api", "digital-twin", "simulation", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "simulation_id_here"
+                }
+              ]
+            },
+            "description": "Get specific simulation details"
+          },
+          "response": []
+        },
+        {
+          "name": "Compare Simulations",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"simulationIds\": [\"simulation_id_1\", \"simulation_id_2\"]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/digital-twin/compare",
+              "host": ["{{base_url}}"],
+              "path": ["api", "digital-twin", "compare"]
+            },
+            "description": "Compare multiple simulations"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Simulation",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/digital-twin/simulation/:id",
+              "host": ["{{base_url}}"],
+              "path": ["api", "digital-twin", "simulation", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "simulation_id_here"
+                }
+              ]
+            },
+            "description": "Delete a simulation"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+# Yield Prediction Engine - Requirements
+# Python version: 3.8+
+
+# Core dependencies
+pandas>=2.0.0
+numpy>=1.24.0
+xgboost>=2.0.0
+scikit-learn>=1.3.0
+
+# Data loading
+openpyxl>=3.1.0  # For Excel files
+
+# Optional (for FastAPI integration)
+# fastapi>=0.104.0
+# uvicorn>=0.24.0
+# pydantic>=2.0.0
