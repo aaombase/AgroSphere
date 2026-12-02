@@ -19,6 +19,7 @@ Author: Karan Salvi
 Date: February 27, 2026
 """
 
+import asyncio
 import os
 import sys
 import httpx
@@ -261,20 +262,27 @@ async def root():
 
 @app.get("/health", response_model=HealthResponse)
 async def health_check():
-    """Comprehensive health check for all services"""
-    
-    # Check all services
-    service_status = {}
-    for name, url in SERVICE_URLS.items():
-        status = await check_service_health(name, url)
-        service_status[name] = status
-    
-    # Check hardware
-    hardware_data = await fetch_hardware_data()
+    """Report dependency health without serially waiting on every service."""
+
+    service_names = list(SERVICE_URLS)
+    service_checks, hardware_data = await asyncio.gather(
+        asyncio.gather(
+            *(check_service_health(name, SERVICE_URLS[name]) for name in service_names)
+        ),
+        fetch_hardware_data(),
+    )
+    service_status = dict(zip(service_names, service_checks))
     hardware_status = "available" if hardware_data else "unavailable"
-    
+
+    # Hardware is optional; the aggregate status reflects configured microservices.
+    overall_status = (
+        "healthy"
+        if all(status == "healthy" for status in service_status.values())
+        else "degraded"
+    )
+
     return HealthResponse(
-        status="healthy",
+        status=overall_status,
         version="1.0.0",
         timestamp=datetime.now().isoformat(),
         services=service_status,
