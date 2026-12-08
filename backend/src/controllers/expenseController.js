@@ -150,4 +150,5 @@ module.exports = {
   getExpenseSummary,
   createExpenseValidation,
   updateExpenseValidation,
+  getMonthRange,
 };
