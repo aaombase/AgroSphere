@@ -469,3 +469,32 @@ It orchestrates all AI services and provides a single unified API for the fronte
 **Version**: 1.0.0  
 **Status**: Production Ready  
 **Last Updated**: February 22, 2026
+
+
+### Farm Expense Tracking
+
+Expense records are stored in MongoDB and scoped to the authenticated farmer. Send the JWT returned by login in the `Authorization: Bearer <token>` header.
+
+| Method | Endpoint | Description |
+| ------ | -------- | ----------- |
+| POST | `/api/expenses` | Create an expense |
+| GET | `/api/expenses?month=2026-12` | List expenses for a month |
+| GET | `/api/expenses?month=2026-12&category=fertilizer&page=1&limit=25` | Filter and paginate expenses |
+| GET | `/api/expenses/summary?month=2026-12` | Monthly totals by category |
+| PUT | `/api/expenses/:id` | Update an expense owned by the farmer |
+| DELETE | `/api/expenses/:id` | Delete an expense owned by the farmer |
+
+Create request:
+
+```json
+{
+  "amount": 1250.5,
+  "category": "fertilizer",
+  "description": "Organic fertilizer for north field",
+  "date": "2026-12-08"
+}
+```
+
+Supported categories: `seeds`, `fertilizer`, `labor`, `equipment`, `pesticide`, `irrigation`, `transport`, and `other`.
+
+Month filters use `YYYY-MM`. List responses include pagination metadata; summary responses include a zero-filled category map and category counts. All list, update, delete, and summary queries are restricted to the authenticated farmer, so one farmer cannot access another farmer's expense records.
