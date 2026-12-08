@@ -13,6 +13,7 @@ const assistantRoutes = require("./routes/assistantRoutes");
 const digitalTwinRoutes = require("./routes/digitalTwinRoutes");
 const alertRoutes = require("./routes/alertRoutes");
 const iotIntegrationRoutes = require("./routes/iotIntegrationRoutes");
+const expenseRoutes = require("./routes/expenseRoutes");
 
 const app = express();
 
@@ -33,6 +34,7 @@ app.get("/", (req, res) => {
       digitalTwin: "/api/digital-twin",
       alerts: "/api/alerts",
       iotIntegration: "/api/iot-integration",
+      expenses: "/api/expenses",
     },
     aiServices: {
       mainAI: aiConfig.aiServiceUrl,
@@ -58,6 +60,7 @@ app.use("/api/assistant", assistantRoutes);
 app.use("/api/digital-twin", digitalTwinRoutes);
 app.use("/api/alerts", alertRoutes);
 app.use("/api/iot-integration", iotIntegrationRoutes);
+app.use("/api/expenses", expenseRoutes);
 
 app.use(errorHandler);
 
